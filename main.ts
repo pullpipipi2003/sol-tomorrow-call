@@ -2,7 +2,6 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
-writeFileSync(
-  `${out}/entry.txt`,
-  'Solana (SOL) settles at $58.80-$59.80 tomorrow, since losing the $65 shelf failed to flush $4.1B in perp open interest or positive funding, leaving crowded longs exposed to a stop-sweep under $60 in thin spot books. Invalidated on a 4-hour close above $65.40, reclaiming broken support.'
-);
+const entry =
+  "Capped below broken $58.00 support at $56.40 while unflushed perp longs still pay +11% APR funding, Solana (SOL) closes tomorrow at $53.60-$54.30 as thin Sunday spot depth gives way to stop-loss clusters beneath Friday's $54.60 low. Invalidated on a 4-hour spot close above $58.20.";
+writeFileSync(`${out}/entry.txt`, entry);
